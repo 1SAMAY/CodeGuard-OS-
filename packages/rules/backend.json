@@ -1,0 +1,90 @@
+[
+  {
+    "id": "BACKEND_001",
+    "title": "Wildcard CORS origin",
+    "severity": "high",
+    "category": "backend",
+    "pattern": "(allow_origins\\s*=\\s*\\[\\s*['\\\"]\\*['\\\"]\\s*\\]|origin\\s*[:=]\\s*['\\\"]\\*['\\\"]|cors\\([^\\n]*origin\\s*[:=]\\s*true)",
+    "file_types": [".py", ".js", ".ts", ".tsx"],
+    "message": "CORS appears to allow every origin.",
+    "fix": "Restrict CORS origins to the exact local or trusted domains needed by the app.",
+    "confidence": "high"
+  },
+  {
+    "id": "BACKEND_002",
+    "title": "Debug mode enabled",
+    "severity": "high",
+    "category": "backend",
+    "pattern": "(DEBUG\\s*=\\s*True|debug\\s*=\\s*True|debug\\s*[:=]\\s*true|app\\.run\\([^\\n]*debug\\s*=\\s*True)",
+    "file_types": [".py", ".js", ".ts", ".tsx", ".env"],
+    "message": "Debug mode appears to be enabled.",
+    "fix": "Disable debug mode outside local development and ensure production-like scans use safe settings.",
+    "confidence": "high"
+  },
+  {
+    "id": "BACKEND_003",
+    "title": "Weak application secret",
+    "severity": "high",
+    "category": "backend",
+    "pattern": "(JWT_SECRET|SECRET_KEY|APP_SECRET|SESSION_SECRET)\\s*[=:]\\s*['\\\"][^'\\\"]{1,31}['\\\"]",
+    "file_types": [".py", ".js", ".ts", ".tsx", ".env"],
+    "message": "A short application secret appears in backend configuration.",
+    "fix": "Use a long random secret loaded from environment configuration.",
+    "confidence": "medium"
+  },
+  {
+    "id": "BACKEND_004",
+    "title": "Open admin or debug route",
+    "severity": "high",
+    "category": "backend",
+    "pattern": "(@(?:app|router)\\.(?:get|post|put|patch|delete)\\(\\s*['\\\"]/(?:admin|debug)|(?:app|router)\\.(?:get|post|put|patch|delete)\\(\\s*['\\\"]/(?:admin|debug))",
+    "file_types": [".py", ".js", ".ts", ".tsx"],
+    "message": "An admin or debug route is exposed in source.",
+    "fix": "Protect admin/debug routes with authentication and remove debug endpoints from release builds.",
+    "confidence": "medium"
+  },
+  {
+    "id": "BACKEND_005",
+    "title": "Insecure HTTP URL in config",
+    "severity": "medium",
+    "category": "backend",
+    "pattern": "(API_URL|BASE_URL|CALLBACK_URL|WEBHOOK_URL|AUTH_URL|DATABASE_URL|REDIRECT_URI)[A-Z0-9_]*\\s*[=:]\\s*['\\\"]http://",
+    "file_types": [".py", ".js", ".ts", ".tsx", ".env", ".json"],
+    "message": "A backend configuration URL uses plain HTTP.",
+    "fix": "Use HTTPS for service, auth, callback, and webhook URLs when traffic leaves localhost.",
+    "confidence": "medium"
+  },
+  {
+    "id": "BACKEND_006",
+    "title": "Insecure cookie setting",
+    "severity": "medium",
+    "category": "backend",
+    "pattern": "(secure\\s*[:=]\\s*false|SESSION_COOKIE_SECURE\\s*=\\s*False|COOKIE_SECURE\\s*=\\s*False)",
+    "file_types": [".py", ".js", ".ts", ".tsx", ".env"],
+    "message": "Cookie security appears to be disabled.",
+    "fix": "Set secure cookies for non-local deployments and enforce HTTPS.",
+    "confidence": "medium"
+  },
+  {
+    "id": "BACKEND_007",
+    "title": "CSRF protection disabled",
+    "severity": "medium",
+    "category": "backend",
+    "pattern": "(WTF_CSRF_ENABLED\\s*=\\s*False|csrf\\s*[:=]\\s*false|CSRF_COOKIE_SECURE\\s*=\\s*False)",
+    "file_types": [".py", ".js", ".ts", ".tsx", ".env"],
+    "message": "CSRF-related protection appears to be disabled.",
+    "fix": "Enable CSRF protection where cookie-based browser sessions are used.",
+    "confidence": "medium"
+  },
+  {
+    "id": "BACKEND_008",
+    "title": "Wildcard allowed hosts",
+    "severity": "medium",
+    "category": "backend",
+    "pattern": "ALLOWED_HOSTS\\s*=\\s*\\[\\s*['\\\"]\\*['\\\"]\\s*\\]",
+    "file_types": [".py"],
+    "message": "Backend host validation appears to allow every host.",
+    "fix": "Restrict allowed hosts to expected local or trusted hostnames.",
+    "confidence": "high"
+  }
+]

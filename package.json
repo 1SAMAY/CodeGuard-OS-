@@ -1,0 +1,13 @@
+{
+  "name": "codeguard-os",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "api": "python -m uvicorn apps.api.main:app --host 127.0.0.1 --port 8000 --reload",
+    "web": "npm run --prefix apps/web dev",
+    "dev": "echo Run API and web in separate terminals for v0.1 development",
+    "desktop:build": "powershell -NoProfile -ExecutionPolicy Bypass -File ./build.ps1",
+    "desktop:package": "powershell -NoProfile -ExecutionPolicy Bypass -File ./package.ps1",
+    "desktop:release": "powershell -NoProfile -ExecutionPolicy Bypass -File ./release.ps1"
+  }
+}

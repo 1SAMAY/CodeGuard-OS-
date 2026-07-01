@@ -1,0 +1,70 @@
+{
+  "name": "codeguard-os-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Professional Windows desktop shell for CodeGuard OS.",
+  "main": "src/main.js",
+  "author": "CodeGuard OS",
+  "license": "SEE LICENSE IN assets/LICENSE.txt",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.3.1",
+    "electron-builder": "^25.1.8",
+    "rcedit": "^5.0.2"
+  },
+  "build": {
+    "appId": "com.codeguard.os",
+    "productName": "CodeGuard OS",
+    "artifactName": "CodeGuardOS-Setup-${version}.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "afterPack": "scripts/after-pack.cjs",
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "scripts/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "build-resources/backend",
+        "to": "backend"
+      },
+      {
+        "from": "build-resources/frontend",
+        "to": "frontend"
+      }
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "signAndEditExecutable": false,
+      "verifyUpdateCodeSignature": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "CodeGuard OS",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "license": "assets/LICENSE.txt",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

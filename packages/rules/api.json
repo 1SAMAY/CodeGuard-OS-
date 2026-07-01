@@ -1,0 +1,68 @@
+[
+  {
+    "id": "API_001",
+    "title": "Raw SQL built with interpolation",
+    "severity": "high",
+    "category": "api",
+    "pattern": "",
+    "file_types": [".py", ".js", ".ts", ".tsx"],
+    "message": "An API route appears to build SQL with string interpolation.",
+    "fix": "Use parameterized queries or a query builder instead of interpolating request data into SQL.",
+    "confidence": "medium"
+  },
+  {
+    "id": "API_002",
+    "title": "Missing input validation signal",
+    "severity": "medium",
+    "category": "api",
+    "pattern": "",
+    "file_types": [".py", ".js", ".ts", ".tsx"],
+    "message": "A write route does not show an obvious validation layer.",
+    "fix": "Validate request bodies with Pydantic, Zod, Joi, express-validator, or equivalent schema checks.",
+    "confidence": "low"
+  },
+  {
+    "id": "API_003",
+    "title": "Missing authentication guard",
+    "severity": "high",
+    "category": "api",
+    "pattern": "",
+    "file_types": [".py", ".js", ".ts", ".tsx"],
+    "message": "A sensitive route does not show an obvious authentication guard.",
+    "fix": "Require authentication middleware or dependency checks before handling protected route logic.",
+    "confidence": "low"
+  },
+  {
+    "id": "API_004",
+    "title": "Missing route error handling",
+    "severity": "low",
+    "category": "api",
+    "pattern": "",
+    "file_types": [".py", ".js", ".ts", ".tsx"],
+    "message": "A route does not show local try/except or try/catch error handling.",
+    "fix": "Add explicit route error handling or confirm a global error handler covers this route.",
+    "confidence": "low"
+  },
+  {
+    "id": "API_005",
+    "title": "Unsafe file upload handling",
+    "severity": "high",
+    "category": "api",
+    "pattern": "",
+    "file_types": [".py", ".js", ".ts", ".tsx"],
+    "message": "A file upload route does not show an obvious extension or content-type check.",
+    "fix": "Validate file extension, MIME/content type, size, and storage path before accepting uploads.",
+    "confidence": "medium"
+  },
+  {
+    "id": "API_006",
+    "title": "Missing write-route rate limit",
+    "severity": "low",
+    "category": "api",
+    "pattern": "",
+    "file_types": [".py", ".js", ".ts", ".tsx"],
+    "message": "A write route does not show an obvious rate limiting guard.",
+    "fix": "Add route-level or middleware-level rate limiting for write endpoints.",
+    "confidence": "low"
+  }
+]

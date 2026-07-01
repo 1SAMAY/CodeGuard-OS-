@@ -1,0 +1,79 @@
+[
+  {
+    "id": "DEP_001",
+    "title": "Missing npm lockfile",
+    "severity": "medium",
+    "category": "dependency",
+    "pattern": "",
+    "file_types": ["package.json"],
+    "message": "A package.json file was found without a lockfile.",
+    "fix": "Commit package-lock.json, pnpm-lock.yaml, or yarn.lock so installs are reproducible.",
+    "confidence": "medium"
+  },
+  {
+    "id": "DEP_002",
+    "title": "Old Django major version",
+    "severity": "high",
+    "category": "dependency",
+    "pattern": "",
+    "file_types": ["requirements.txt"],
+    "message": "requirements.txt pins Django to an old major version.",
+    "fix": "Upgrade Django to a supported version and retest the application.",
+    "confidence": "medium"
+  },
+  {
+    "id": "DEP_003",
+    "title": "Old Flask major version",
+    "severity": "medium",
+    "category": "dependency",
+    "pattern": "",
+    "file_types": ["requirements.txt"],
+    "message": "requirements.txt pins Flask to an old major version.",
+    "fix": "Upgrade Flask to a supported version and retest the application.",
+    "confidence": "medium"
+  },
+  {
+    "id": "DEP_004",
+    "title": "Docker image uses latest tag",
+    "severity": "medium",
+    "category": "dependency",
+    "pattern": "",
+    "file_types": ["Dockerfile"],
+    "message": "Dockerfile uses an unpinned latest image tag.",
+    "fix": "Pin the base image to a specific version or digest.",
+    "confidence": "high"
+  },
+  {
+    "id": "DEP_005",
+    "title": "Dockerfile pipes remote script into shell",
+    "severity": "high",
+    "category": "dependency",
+    "pattern": "",
+    "file_types": ["Dockerfile"],
+    "message": "Dockerfile appears to pipe a downloaded script directly into a shell.",
+    "fix": "Download scripts separately, verify checksums/signatures, then execute them explicitly.",
+    "confidence": "high"
+  },
+  {
+    "id": "DEP_006",
+    "title": "Dockerfile exposes SSH port",
+    "severity": "low",
+    "category": "dependency",
+    "pattern": "",
+    "file_types": ["Dockerfile"],
+    "message": "Dockerfile exposes port 22.",
+    "fix": "Avoid exposing SSH in application containers unless there is a clear local-only need.",
+    "confidence": "medium"
+  },
+  {
+    "id": "DEP_007",
+    "title": "Example env file contains real-looking secret",
+    "severity": "high",
+    "category": "dependency",
+    "pattern": "",
+    "file_types": [".env.example"],
+    "message": ".env.example contains a value that looks like a real secret.",
+    "fix": "Replace real-looking values with placeholders such as YOUR_KEY_HERE.",
+    "confidence": "medium"
+  }
+]

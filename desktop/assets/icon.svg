@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="CodeGuard OS">
+  <rect width="256" height="256" rx="52" fill="#10251a"/>
+  <path d="M128 34 202 62v55c0 47-29 87-74 105-45-18-74-58-74-105V62l74-28Z" fill="#1f7a46"/>
+  <path d="M128 52 184 73v43c0 36-22 67-56 82-34-15-56-46-56-82V73l56-21Z" fill="#f7f7f4"/>
+  <path d="m111 146-28-28 16-16 12 12 47-48 16 16-63 64Z" fill="#1f7a46"/>
+  <path d="M85 186h86v12H85z" fill="#8aa38e"/>
+</svg>
