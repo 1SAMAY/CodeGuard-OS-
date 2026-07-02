@@ -2,12 +2,12 @@ const { app, BrowserWindow, Menu, Tray, dialog, nativeImage, net, protocol, shel
 const { spawn } = require("child_process");
 const fs = require("fs");
 const http = require("http");
+const nodeNet = require("net");
 const path = require("path");
 const { pathToFileURL } = require("url");
 
 const APP_HOST = "codeguard-os";
-const API_PORT = Number(process.env.CODEGUARD_API_PORT || 8765);
-const API_BASE_URL = `http://127.0.0.1:${API_PORT}`;
+const DEFAULT_API_PORT = Number(process.env.CODEGUARD_API_PORT || 8765);
 
 let mainWindow = null;
 let tray = null;
@@ -15,6 +15,8 @@ let backendProcess = null;
 let appLogPath = null;
 let isQuitting = false;
 let restartAttempts = 0;
+let apiPort = DEFAULT_API_PORT;
+let apiBaseUrl = `http://127.0.0.1:${apiPort}`;
 
 protocol.registerSchemesAsPrivileged([
   {
@@ -80,9 +82,40 @@ function getBackendExecutable() {
   return getResourcePath("backend", executable);
 }
 
+function setApiPort(port) {
+  apiPort = port;
+  apiBaseUrl = `http://127.0.0.1:${apiPort}`;
+  process.env.CODEGUARD_API_PORT = String(apiPort);
+  process.env.CODEGUARD_API_BASE_URL = apiBaseUrl;
+}
+
+function isPortAvailable(port) {
+  return new Promise((resolve) => {
+    const server = nodeNet.createServer();
+    server.once("error", () => resolve(false));
+    server.once("listening", () => {
+      server.close(() => resolve(true));
+    });
+    server.listen(port, "127.0.0.1");
+  });
+}
+
+async function chooseApiPort() {
+  for (let offset = 0; offset < 100; offset += 1) {
+    const candidate = DEFAULT_API_PORT + offset;
+    if (await isPortAvailable(candidate)) {
+      setApiPort(candidate);
+      log(`Using backend port: ${apiPort}`);
+      return;
+    }
+  }
+
+  throw new Error("No available local scanner port found.");
+}
+
 function healthCheck() {
   return new Promise((resolve, reject) => {
-    const request = http.get(`${API_BASE_URL}/health`, { timeout: 1000 }, (response) => {
+    const request = http.get(`${apiBaseUrl}/health`, { timeout: 1000 }, (response) => {
       response.resume();
       if (response.statusCode && response.statusCode >= 200 && response.statusCode < 500) {
         resolve();
@@ -121,9 +154,9 @@ function buildBackendEnv(userDataRoot) {
     APP_NAME: "CodeGuard OS",
     APP_VERSION: app.getVersion(),
     CODEGUARD_DESKTOP: "1",
-    CODEGUARD_API_PORT: String(API_PORT),
+    CODEGUARD_API_PORT: String(apiPort),
     CODEGUARD_USER_DATA_DIR: userDataRoot,
-    CODEGUARD_API_BASE_URL: API_BASE_URL,
+    CODEGUARD_API_BASE_URL: apiBaseUrl,
     SQLITE_PATH: path.join(userDataRoot, "database", "codeguard.db"),
     UPLOAD_DIR: path.join(userDataRoot, "uploads"),
     REPORT_DIR: path.join(userDataRoot, "reports"),
@@ -384,6 +417,7 @@ async function boot(existingUserDataRoot) {
   log("Application startup");
 
   try {
+    await chooseApiPort();
     startBackend(userDataRoot);
     await waitForBackend();
     restartAttempts = 0;
@@ -413,9 +447,25 @@ process.on("unhandledRejection", (reason) => {
   log(`Unhandled rejection: ${reason instanceof Error ? reason.stack : String(reason)}`);
 });
 
-app.whenReady().then(async () => {
-  registerFrontendProtocol();
-  createMenu();
-  createTray();
-  await boot();
-});
+const gotSingleInstanceLock = app.requestSingleInstanceLock();
+
+if (!gotSingleInstanceLock) {
+  app.quit();
+} else {
+  app.on("second-instance", () => {
+    if (mainWindow) {
+      if (mainWindow.isMinimized()) {
+        mainWindow.restore();
+      }
+      mainWindow.show();
+      mainWindow.focus();
+    }
+  });
+
+  app.whenReady().then(async () => {
+    registerFrontendProtocol();
+    createMenu();
+    createTray();
+    await boot();
+  });
+}
