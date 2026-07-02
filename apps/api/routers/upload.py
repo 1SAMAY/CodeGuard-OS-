@@ -9,7 +9,7 @@ from fastapi import APIRouter, File, HTTPException, UploadFile
 
 from apps.api.config import settings
 from apps.api.db.repositories import create_project_with_scan
-from apps.api.schemas import UploadAcceptedResponse
+from apps.api.schemas import UploadAcceptedResponse, UploadLimitsResponse
 from apps.api.services.extractor import ExtractionError, safe_extract
 from apps.api.services.scan_runner import run_local_scan
 from packages.scanner_core.file_reader import read_project_files, summarize_file_tree
@@ -43,6 +43,17 @@ async def save_upload_file(file: UploadFile, destination: Path, max_bytes: int) 
     return bytes_written
 
 
+@router.get("/limits", response_model=UploadLimitsResponse)
+def get_upload_limits() -> UploadLimitsResponse:
+    return UploadLimitsResponse(
+        max_upload_mb=settings.max_upload_mb,
+        max_file_mb=settings.max_file_mb,
+        max_extracted_mb=settings.max_extracted_mb,
+        max_zip_file_count=settings.max_zip_file_count,
+        max_zip_compression_ratio=settings.max_zip_compression_ratio,
+    )
+
+
 @router.post("", response_model=UploadAcceptedResponse)
 async def upload_project(file: UploadFile = File(...)) -> UploadAcceptedResponse:
     if not file.filename or not file.filename.lower().endswith(".zip"):
@@ -56,10 +67,18 @@ async def upload_project(file: UploadFile = File(...)) -> UploadAcceptedResponse
     extract_dir = settings.cache_dir / "extractions" / project_id
     max_bytes = settings.max_upload_mb * 1024 * 1024
     max_file_bytes = settings.max_file_mb * 1024 * 1024
+    max_total_bytes = settings.max_extracted_mb * 1024 * 1024
 
     await save_upload_file(file, upload_path, max_bytes)
     try:
-        extraction = safe_extract(upload_path, extract_dir, max_file_bytes)
+        extraction = safe_extract(
+            upload_path,
+            extract_dir,
+            max_file_bytes=max_file_bytes,
+            max_total_bytes=max_total_bytes,
+            max_file_count=settings.max_zip_file_count,
+            max_compression_ratio=settings.max_zip_compression_ratio,
+        )
     except ExtractionError as exc:
         shutil.rmtree(project_dir, ignore_errors=True)
         shutil.rmtree(extract_dir, ignore_errors=True)
@@ -107,6 +126,11 @@ async def upload_project(file: UploadFile = File(...)) -> UploadAcceptedResponse
             total_issues=scores.total_issues,
             critical_count=scores.critical_count,
             max_upload_mb=settings.max_upload_mb,
+            max_file_mb=settings.max_file_mb,
+            max_extracted_mb=settings.max_extracted_mb,
+            max_zip_file_count=settings.max_zip_file_count,
+            extracted_size_bytes=extraction.extracted_size_bytes,
+            zip_safety_checked=True,
             next_step="Scan complete. Open the report page or download the HTML report.",
         )
     finally:

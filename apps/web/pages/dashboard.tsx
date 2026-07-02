@@ -26,9 +26,9 @@ export default function DashboardPage() {
       <section style={{ marginTop: 28 }}>
         <h2>Recent Scans</h2>
         {scans.length === 0 ? (
-          <p style={{ color: "#59635a" }}>No scans yet.</p>
+          <p style={{ color: "var(--cg-muted)" }}>No scans yet.</p>
         ) : (
-          <table style={{ width: "100%", borderCollapse: "collapse", background: "#ffffff" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", background: "var(--cg-surface)" }}>
             <thead>
               <tr>
                 <th align="left">Project</th>
@@ -40,10 +40,10 @@ export default function DashboardPage() {
             <tbody>
               {scans.map((scan) => (
                 <tr key={scan.scan_id}>
-                  <td style={{ borderTop: "1px solid #d8ddd5", padding: 10 }}>{scan.project_name}</td>
-                  <td style={{ borderTop: "1px solid #d8ddd5", padding: 10 }}>{scan.status}</td>
-                  <td style={{ borderTop: "1px solid #d8ddd5", padding: 10 }}>{scan.total_issues}</td>
-                  <td style={{ borderTop: "1px solid #d8ddd5", padding: 10 }}>{scan.detected_lang}</td>
+                  <td style={{ borderTop: "1px solid var(--cg-border)", padding: 10 }}>{scan.project_name}</td>
+                  <td style={{ borderTop: "1px solid var(--cg-border)", padding: 10 }}>{scan.status}</td>
+                  <td style={{ borderTop: "1px solid var(--cg-border)", padding: 10 }}>{scan.total_issues}</td>
+                  <td style={{ borderTop: "1px solid var(--cg-border)", padding: 10 }}>{scan.detected_lang}</td>
                 </tr>
               ))}
             </tbody>

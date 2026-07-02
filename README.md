@@ -22,6 +22,7 @@ Planned v0.1 features:
 
 - ZIP upload and local project scanning
 - safe ZIP extraction
+- large ZIP upload support with local safety limits
 - file tree reader with line numbers
 - language and framework detection
 - hardcoded secret scanning
@@ -89,6 +90,7 @@ End-to-end local MVP is complete:
 - ZIP uploads save into `uploads/{project_id}/`
 - uploaded ZIPs extract into isolated `uploads/{project_id}/extracted/` folders
 - extraction blocks path traversal, executable files, symlinks, and oversized files
+- extraction blocks suspicious compression ratios, too many files, and oversized extracted output
 - extraction counts project files and source lines
 - readable file tree is built after extraction
 - file reader skips binary files and ignored folders like `node_modules`, `.git`, `.next`, `dist`, `build`, and `venv`
@@ -104,6 +106,7 @@ End-to-end local MVP is complete:
 - HTML and PDF reports are generated offline in `reports/`
 - scan history, scan detail, issue filtering, and report download APIs are available
 - scan deletion cleans up the scan row, uploaded project files, and generated reports
+- upload page supports drag-and-drop, file size preview, and dark mode
 - upload creates real `projects` and `scans` rows
 - upload returns `project_id` and `scan_id`
 - scan status reads from SQLite
@@ -174,6 +177,7 @@ Run the local scanner engine:
 Useful endpoints:
 
 - `GET /health`
+- `GET /upload/limits`
 - `GET /scans`
 - `GET /scans/{scan_id}`
 - `GET /scans/{scan_id}/issues`

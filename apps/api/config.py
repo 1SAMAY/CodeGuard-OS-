@@ -35,8 +35,11 @@ class Settings:
         ).split(",")
         if origin.strip()
     ]
-    max_upload_mb: int = int(os.getenv("MAX_UPLOAD_MB", "50"))
+    max_upload_mb: int = int(os.getenv("MAX_UPLOAD_MB", "250"))
     max_file_mb: int = int(os.getenv("MAX_FILE_MB", "5"))
+    max_extracted_mb: int = int(os.getenv("MAX_EXTRACTED_MB", "750"))
+    max_zip_file_count: int = int(os.getenv("MAX_ZIP_FILE_COUNT", "10000"))
+    max_zip_compression_ratio: int = int(os.getenv("MAX_ZIP_COMPRESSION_RATIO", "100"))
     max_lines_per_file: int = int(os.getenv("MAX_LINES_PER_FILE", "10000"))
 
 

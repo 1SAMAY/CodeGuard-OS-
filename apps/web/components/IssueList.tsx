@@ -14,11 +14,11 @@ type IssueListProps = {
 
 export function IssueList({ issues }: IssueListProps) {
   if (issues.length === 0) {
-    return <p style={{ color: "#59635a" }}>No issues found yet.</p>;
+    return <p style={{ color: "var(--cg-muted)" }}>No issues found yet.</p>;
   }
 
   return (
-    <table style={{ width: "100%", borderCollapse: "collapse", background: "#ffffff" }}>
+    <table style={{ width: "100%", borderCollapse: "collapse", background: "var(--cg-surface)" }}>
       <thead>
         <tr>
           <th align="left">Severity</th>
@@ -29,11 +29,11 @@ export function IssueList({ issues }: IssueListProps) {
       <tbody>
         {issues.map((issue) => (
           <tr key={issue.id}>
-            <td style={{ borderTop: "1px solid #d8ddd5", padding: "12px 8px" }}>
+            <td style={{ borderTop: "1px solid var(--cg-border)", padding: "12px 8px" }}>
               <SeverityBadge severity={issue.severity} />
             </td>
-            <td style={{ borderTop: "1px solid #d8ddd5", padding: "12px 8px" }}>{issue.title}</td>
-            <td style={{ borderTop: "1px solid #d8ddd5", padding: "12px 8px" }}>
+            <td style={{ borderTop: "1px solid var(--cg-border)", padding: "12px 8px" }}>{issue.title}</td>
+            <td style={{ borderTop: "1px solid var(--cg-border)", padding: "12px 8px" }}>
               {issue.filePath}
               {issue.lineNumber ? `:${issue.lineNumber}` : ""}
             </td>

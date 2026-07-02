@@ -33,7 +33,7 @@ export default function ReportPage() {
   return (
     <Layout>
       <h1>Report</h1>
-      <p style={{ color: "#59635a" }}>
+      <p style={{ color: "var(--cg-muted)" }}>
         {scan
           ? `${scan.project_name} - ${scan.detected_language} - ${scan.total_issues} issues`
           : `Scan ID: ${scanId || "loading"}`}
@@ -46,8 +46,14 @@ export default function ReportPage() {
       </div>
       {scan ? (
         <p style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
-          <a href={reportDownloadUrl(scan.scan_id)}>Download HTML report</a>
-          {scan.report?.pdf_path ? <a href={reportPdfDownloadUrl(scan.scan_id)}>Download PDF report</a> : null}
+          <a href={reportDownloadUrl(scan.scan_id)} style={{ color: "var(--cg-accent)" }}>
+            Download HTML report
+          </a>
+          {scan.report?.pdf_path ? (
+            <a href={reportPdfDownloadUrl(scan.scan_id)} style={{ color: "var(--cg-accent)" }}>
+              Download PDF report
+            </a>
+          ) : null}
         </p>
       ) : null}
       <section style={{ marginTop: 28 }}>

@@ -511,3 +511,17 @@ Tasks:
 Done when:
 
 - CodeGuard OS v0.1 works end-to-end locally.
+
+## Post v0.1: Upload Hardening And UI Upgrade
+
+Status: Done
+
+Tasks:
+
+- Increased default ZIP upload limit for larger local scans.
+- Added ZIP bomb protection with max extracted size, max file count, and compression ratio checks.
+- Added upload limits API for the frontend.
+- Added drag-and-drop upload box.
+- Added selected file size preview.
+- Added dark mode toggle.
+- Kept implementation local-first with no external scanning service.

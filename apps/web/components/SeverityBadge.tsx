@@ -3,11 +3,11 @@ type SeverityBadgeProps = {
 };
 
 const colors = {
-  critical: "#b42318",
-  high: "#c2410c",
-  medium: "#a16207",
-  low: "#2563eb",
-  info: "#475569"
+  critical: "var(--cg-danger)",
+  high: "var(--cg-danger)",
+  medium: "var(--cg-warning)",
+  low: "var(--cg-accent)",
+  info: "var(--cg-muted)"
 };
 
 export function SeverityBadge({ severity }: SeverityBadgeProps) {

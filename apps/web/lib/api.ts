@@ -10,7 +10,6 @@ function getApiBaseUrl(): string {
   if (typeof window !== "undefined" && window.codeguard?.apiBaseUrl) {
     return window.codeguard.apiBaseUrl;
   }
-
   return process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://127.0.0.1:8765";
 }
 
@@ -92,7 +91,20 @@ export type UploadAccepted = {
   total_issues: number;
   critical_count: number;
   max_upload_mb: number;
+  max_file_mb: number;
+  max_extracted_mb: number;
+  max_zip_file_count: number;
+  extracted_size_bytes: number;
+  zip_safety_checked: boolean;
   next_step: string;
+};
+
+export type UploadLimits = {
+  max_upload_mb: number;
+  max_file_mb: number;
+  max_extracted_mb: number;
+  max_zip_file_count: number;
+  max_zip_compression_ratio: number;
 };
 
 export async function getHealth(): Promise<{ status: string; version: string }> {
@@ -117,6 +129,14 @@ export async function uploadProject(file: File): Promise<UploadAccepted> {
     throw new Error(error.detail ?? "Upload failed");
   }
 
+  return response.json();
+}
+
+export async function getUploadLimits(): Promise<UploadLimits> {
+  const response = await fetch(apiUrl("/upload/limits"));
+  if (!response.ok) {
+    throw new Error("Upload limits lookup failed");
+  }
   return response.json();
 }
 

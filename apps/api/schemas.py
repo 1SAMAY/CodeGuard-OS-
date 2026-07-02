@@ -35,7 +35,20 @@ class UploadAcceptedResponse(BaseModel):
     total_issues: int
     critical_count: int
     max_upload_mb: int
+    max_file_mb: int
+    max_extracted_mb: int
+    max_zip_file_count: int
+    extracted_size_bytes: int
+    zip_safety_checked: bool
     next_step: str
+
+
+class UploadLimitsResponse(BaseModel):
+    max_upload_mb: int
+    max_file_mb: int
+    max_extracted_mb: int
+    max_zip_file_count: int
+    max_zip_compression_ratio: int
 
 
 class ScanStatusResponse(BaseModel):
