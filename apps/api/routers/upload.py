@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import logging
 from pathlib import Path
 import shutil
 from uuid import uuid4
@@ -18,7 +17,17 @@ from packages.scanner_core.lang_detector import detect_language
 
 router = APIRouter(prefix="/upload", tags=["upload"])
 CHUNK_SIZE = 1024 * 1024
-logger = logging.getLogger(__name__)
+
+
+@router.get("/limits", response_model=UploadLimitsResponse)
+def get_upload_limits() -> UploadLimitsResponse:
+    return UploadLimitsResponse(
+        max_upload_mb=settings.max_upload_mb,
+        max_file_mb=settings.max_file_mb,
+        max_extracted_mb=settings.max_extracted_mb,
+        max_zip_file_count=settings.max_zip_file_count,
+        max_zip_compression_ratio=settings.max_zip_compression_ratio,
+    )
 
 
 def sanitize_filename(filename: str) -> str:
@@ -41,17 +50,6 @@ async def save_upload_file(file: UploadFile, destination: Path, max_bytes: int) 
             output.write(chunk)
 
     return bytes_written
-
-
-@router.get("/limits", response_model=UploadLimitsResponse)
-def get_upload_limits() -> UploadLimitsResponse:
-    return UploadLimitsResponse(
-        max_upload_mb=settings.max_upload_mb,
-        max_file_mb=settings.max_file_mb,
-        max_extracted_mb=settings.max_extracted_mb,
-        max_zip_file_count=settings.max_zip_file_count,
-        max_zip_compression_ratio=settings.max_zip_compression_ratio,
-    )
 
 
 @router.post("", response_model=UploadAcceptedResponse)
@@ -79,13 +77,6 @@ async def upload_project(file: UploadFile = File(...)) -> UploadAcceptedResponse
             max_file_count=settings.max_zip_file_count,
             max_compression_ratio=settings.max_zip_compression_ratio,
         )
-    except ExtractionError as exc:
-        shutil.rmtree(project_dir, ignore_errors=True)
-        shutil.rmtree(extract_dir, ignore_errors=True)
-        logger.warning("Upload extraction failed for %s: %s", filename, exc)
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
-
-    try:
         file_nodes = read_project_files(
             extraction.extract_dir,
             max_lines_per_file=settings.max_lines_per_file,
@@ -108,30 +99,32 @@ async def upload_project(file: UploadFile = File(...)) -> UploadAcceptedResponse
             detected_frameworks=lang_info.frameworks,
         )
         scores = run_local_scan(scan_id, file_nodes, lang_info)
-
-        logger.info("Completed scan %s for upload %s", scan_id, filename)
-        return UploadAcceptedResponse(
-            status="accepted",
-            scan_status="complete",
-            project_id=project_id,
-            scan_id=scan_id,
-            filename=filename,
-            saved_path=str(upload_path),
-            extracted_path=str(extraction.extract_dir),
-            file_count=file_summary["file_count"],
-            total_lines=file_summary["total_lines"],
-            detected_language=lang_info.primary_language,
-            detected_frameworks=lang_info.frameworks,
-            security_score=scores.security_score,
-            total_issues=scores.total_issues,
-            critical_count=scores.critical_count,
-            max_upload_mb=settings.max_upload_mb,
-            max_file_mb=settings.max_file_mb,
-            max_extracted_mb=settings.max_extracted_mb,
-            max_zip_file_count=settings.max_zip_file_count,
-            extracted_size_bytes=extraction.extracted_size_bytes,
-            zip_safety_checked=True,
-            next_step="Scan complete. Open the report page or download the HTML report.",
-        )
+    except ExtractionError as exc:
+        shutil.rmtree(project_dir, ignore_errors=True)
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
     finally:
         shutil.rmtree(extract_dir, ignore_errors=True)
+
+    return UploadAcceptedResponse(
+        status="accepted",
+        scan_status="complete",
+        project_id=project_id,
+        scan_id=scan_id,
+        filename=filename,
+        saved_path=str(upload_path),
+        extracted_path=str(extraction.extract_dir),
+        file_count=file_summary["file_count"],
+        total_lines=file_summary["total_lines"],
+        detected_language=lang_info.primary_language,
+        detected_frameworks=lang_info.frameworks,
+        security_score=scores.security_score,
+        total_issues=scores.total_issues,
+        critical_count=scores.critical_count,
+        max_upload_mb=settings.max_upload_mb,
+        max_file_mb=settings.max_file_mb,
+        max_extracted_mb=settings.max_extracted_mb,
+        max_zip_file_count=settings.max_zip_file_count,
+        extracted_size_bytes=extraction.extracted_size_bytes,
+        zip_safety_checked=True,
+        next_step="Scan complete. Open the report page or download the HTML report.",
+    )

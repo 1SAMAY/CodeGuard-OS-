@@ -128,3 +128,25 @@ class ReportResponse(BaseModel):
 class DeleteScanResponse(BaseModel):
     deleted: bool
     scan_id: str
+
+
+class LocalFolderScanRequest(BaseModel):
+    folder_path: str = Field(min_length=1)
+
+
+class LocalFolderScanResponse(BaseModel):
+    status: Literal["accepted"]
+    scan_status: Literal["complete", "failed"]
+    job_id: str
+    project_id: str
+    scan_id: str
+    folder_path: str
+    project_name: str
+    file_count: int
+    total_lines: int
+    detected_language: str
+    detected_frameworks: list[str]
+    security_score: int
+    total_issues: int
+    critical_count: int
+    next_step: str

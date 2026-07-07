@@ -1,6 +1,6 @@
 {
   "name": "codeguard-os-desktop",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Professional Windows desktop shell for CodeGuard OS.",
   "main": "src/main.js",
@@ -37,6 +37,10 @@
       {
         "from": "build-resources/frontend",
         "to": "frontend"
+      },
+      {
+        "from": "../updater",
+        "to": "updater"
       }
     ],
     "win": {

@@ -1,0 +1,7 @@
+{
+  "enabled": false,
+  "provider": "manual",
+  "currentVersion": "1.0.0",
+  "feedUrl": "",
+  "checkOnStartup": false
+}

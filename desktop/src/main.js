@@ -41,7 +41,7 @@ function ensureDirectory(dir) {
 
 function ensureUserDataFolders() {
   const root = getUserDataRoot();
-  for (const folder of ["uploads", "reports", "database", "logs", "cache", "settings"]) {
+  for (const folder of ["data", "uploads", "reports", "logs", "cache", "settings"]) {
     ensureDirectory(path.join(root, folder));
   }
   appLogPath = path.join(root, "logs", "app.log");
@@ -78,7 +78,7 @@ function getFrontendDir() {
 }
 
 function getBackendExecutable() {
-  const executable = process.platform === "win32" ? "backend.exe" : "backend";
+  const executable = process.platform === "win32" ? "codeguard-backend.exe" : "codeguard-backend";
   return getResourcePath("backend", executable);
 }
 
@@ -157,7 +157,7 @@ function buildBackendEnv(userDataRoot) {
     CODEGUARD_API_PORT: String(apiPort),
     CODEGUARD_USER_DATA_DIR: userDataRoot,
     CODEGUARD_API_BASE_URL: apiBaseUrl,
-    SQLITE_PATH: path.join(userDataRoot, "database", "codeguard.db"),
+    SQLITE_PATH: path.join(userDataRoot, "data", "codeguard.db"),
     UPLOAD_DIR: path.join(userDataRoot, "uploads"),
     REPORT_DIR: path.join(userDataRoot, "reports"),
     LOG_DIR: path.join(userDataRoot, "logs"),

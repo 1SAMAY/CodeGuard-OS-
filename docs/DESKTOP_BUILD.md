@@ -4,7 +4,7 @@ This project packages the existing FastAPI backend, Next.js frontend, SQLite dat
 
 ## Runtime Architecture
 
-Electron starts `backend.exe` with `windowsHide: true`, waits for `http://127.0.0.1:8765/health`, then opens the exported Next.js frontend through the private `app://codeguard-os/` protocol.
+Electron starts `codeguard-backend.exe` with `windowsHide: true`, chooses an available localhost port starting at `8765`, waits for `/health`, then opens the exported Next.js frontend through the private `app://codeguard-os/` protocol.
 
 The backend binds only to `127.0.0.1`. User data is stored under:
 
@@ -12,7 +12,7 @@ The backend binds only to `127.0.0.1`. User data is stored under:
 Documents\CodeGuard OS\
   uploads\
   reports\
-  database\
+  data\
   logs\
   cache\
   settings\
@@ -33,7 +33,7 @@ The pipeline performs:
 1. Generate the Windows icon.
 2. Install frontend and Electron packaging dependencies.
 3. Export the Next.js frontend.
-4. Package the FastAPI backend with PyInstaller as `backend.exe`.
+4. Package the FastAPI backend with PyInstaller as `codeguard-backend.exe`.
 5. Stage Electron resources.
 6. Generate the NSIS installer.
 7. Copy the final installer to `release\CodeGuardOS-Setup.exe`.

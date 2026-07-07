@@ -46,6 +46,7 @@ export default function ScansPage() {
               <th align="left">Issues</th>
               <th align="left">Critical</th>
               <th align="left">Report</th>
+              <th align="left">Graph</th>
               <th align="left">Action</th>
             </tr>
           </thead>
@@ -58,6 +59,9 @@ export default function ScansPage() {
                 <td style={{ borderTop: "1px solid var(--cg-border)", padding: 10 }}>{scan.critical_count}</td>
                 <td style={{ borderTop: "1px solid var(--cg-border)", padding: 10 }}>
                   <Link href={{ pathname: "/report", query: { id: scan.scan_id } }}>Open</Link>
+                </td>
+                <td style={{ borderTop: "1px solid var(--cg-border)", padding: 10 }}>
+                  <Link href={{ pathname: "/repository-3d", query: { projectId: scan.project_id } }}>Open 3D</Link>
                 </td>
                 <td style={{ borderTop: "1px solid var(--cg-border)", padding: 10 }}>
                   <button

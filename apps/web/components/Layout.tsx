@@ -10,7 +10,9 @@ type LayoutProps = {
 const navItems = [
   { href: "/dashboard", label: "Dashboard" },
   { href: "/upload", label: "Upload" },
-  { href: "/scans", label: "Scans" }
+  { href: "/local-scan", label: "Local Scan" },
+  { href: "/scans", label: "Scans" },
+  { href: "/analysis", label: "Analysis" }
 ];
 
 export function Layout({ children }: LayoutProps) {

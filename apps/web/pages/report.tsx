@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import { FileTree } from "../components/FileTree";
@@ -54,6 +55,9 @@ export default function ReportPage() {
               Download PDF report
             </a>
           ) : null}
+          <Link href={{ pathname: "/repository-3d", query: { projectId: scan.project_id } }} style={{ color: "var(--cg-accent)" }}>
+            Open 3D Repository Graph
+          </Link>
         </p>
       ) : null}
       <section style={{ marginTop: 28 }}>

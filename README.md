@@ -2,7 +2,52 @@
 
 **CodeGuard OS** is an offline code security scanner that runs on a local PC. It scans ZIP uploads or local project folders, detects common security issues, calculates a security score, and generates a readable report without sending project code to the cloud.
 
-This repository is currently in active v0.1 development.
+This repository now includes a Windows desktop packaging layer. Normal users should install CodeGuard OS with `CodeGuardOS-Setup.exe`; Python, Node.js, and npm are only needed on the developer/build machine.
+
+## Windows Desktop Installer
+
+The desktop app uses Electron to start the packaged FastAPI scanner in the background, wait for `/health`, and load the existing Next.js UI in a native Windows window. The backend binds only to `127.0.0.1` and stores user data outside Program Files.
+
+End-user install flow:
+
+```text
+Download CodeGuardOS-Setup.exe
+Double click installer
+Choose install folder
+Install
+Launch CodeGuard OS from Desktop or Start Menu
+```
+
+User files are stored here:
+
+```text
+Documents/CodeGuard OS/
+  data/
+  uploads/
+  reports/
+  logs/
+  cache/
+  settings/
+```
+
+Developer build command:
+
+```powershell
+.\build.ps1
+```
+
+Build output:
+
+```text
+release/CodeGuardOS-Setup.exe
+```
+
+Stage scripts are also available under `scripts/`:
+
+- `scripts/package-backend.ps1`
+- `scripts/package-frontend.ps1`
+- `scripts/build-installer.ps1`
+- `scripts/release.ps1`
 
 ## Why This Exists
 

@@ -7,7 +7,20 @@ from apps.api.config import settings
 
 
 SCHEMA_PATH = Path(__file__).with_name("schema.sql")
-REQUIRED_TABLES = ("projects", "scans", "issues", "reports")
+REQUIRED_TABLES = (
+    "projects",
+    "scans",
+    "issues",
+    "reports",
+    "project_metrics",
+    "file_metrics",
+    "dead_code_findings",
+    "duplicate_code_findings",
+    "dependency_edges",
+    "project_health_scores",
+    "risk_heatmap_entries",
+    "local_scan_jobs",
+)
 
 
 def get_connection() -> sqlite3.Connection:

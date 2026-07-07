@@ -5,28 +5,35 @@ from pathlib import Path
 
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
-USER_DATA_DIR = os.getenv("CODEGUARD_USER_DATA_DIR")
-DESKTOP_DATA_ROOT = Path(USER_DATA_DIR) if USER_DATA_DIR else None
-DATA_ROOT = DESKTOP_DATA_ROOT if DESKTOP_DATA_ROOT else ROOT_DIR
 
 
-def default_path(desktop_child: str, local_child: str) -> Path:
-    if DESKTOP_DATA_ROOT:
-        return DESKTOP_DATA_ROOT / desktop_child
-    return ROOT_DIR / local_child
+def _default_user_root() -> Path:
+    configured = os.getenv("CODEGUARD_USER_DATA_DIR")
+    if configured:
+        return Path(configured)
+    return Path.home() / "Documents" / "CodeGuard OS"
+
+
+def _default_path(env_name: str, desktop_child: str, repo_child: str) -> Path:
+    configured = os.getenv(env_name)
+    if configured:
+        return Path(configured)
+    if os.getenv("CODEGUARD_DESKTOP") == "1":
+        return _default_user_root() / desktop_child
+    return ROOT_DIR / repo_child
 
 
 class Settings:
     app_name: str = os.getenv("APP_NAME", "CodeGuard OS")
-    app_version: str = os.getenv("APP_VERSION", "0.1.0")
+    app_version: str = os.getenv("APP_VERSION", "1.0.0")
     root_dir: Path = ROOT_DIR
-    data_root: Path = DATA_ROOT
-    sqlite_path: Path = Path(os.getenv("SQLITE_PATH", default_path("database/codeguard.db", "data/codeguard.db")))
-    upload_dir: Path = Path(os.getenv("UPLOAD_DIR", default_path("uploads", "uploads")))
-    report_dir: Path = Path(os.getenv("REPORT_DIR", default_path("reports", "reports")))
-    log_dir: Path = Path(os.getenv("LOG_DIR", default_path("logs", "logs")))
-    cache_dir: Path = Path(os.getenv("CACHE_DIR", default_path("cache", "cache")))
-    settings_dir: Path = Path(os.getenv("SETTINGS_DIR", default_path("settings", "settings")))
+    user_data_dir: Path = _default_user_root()
+    sqlite_path: Path = _default_path("SQLITE_PATH", "data/codeguard.db", "data/codeguard.db")
+    upload_dir: Path = _default_path("UPLOAD_DIR", "uploads", "uploads")
+    report_dir: Path = _default_path("REPORT_DIR", "reports", "reports")
+    log_dir: Path = _default_path("LOG_DIR", "logs", "logs")
+    cache_dir: Path = _default_path("CACHE_DIR", "cache", "cache")
+    settings_dir: Path = _default_path("SETTINGS_DIR", "settings", "settings")
     allowed_origins: list[str] = [
         origin.strip()
         for origin in os.getenv(

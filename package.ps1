@@ -156,7 +156,7 @@ Invoke-Step "Package FastAPI backend" {
         "--clean",
         "--onefile",
         "--noconsole",
-        "--name", "backend",
+        "--name", "codeguard-backend",
         "--distpath", $PyInstallerDist,
         "--workpath", $PyInstallerWork,
         "--specpath", $BuildDir,
@@ -172,7 +172,7 @@ Invoke-Step "Stage Electron resources" {
     New-Item -ItemType Directory -Force -Path (Join-Path $DesktopResources "backend") | Out-Null
     New-Item -ItemType Directory -Force -Path (Join-Path $DesktopResources "frontend") | Out-Null
 
-    Copy-Item -LiteralPath (Join-Path $PyInstallerDist "backend.exe") -Destination (Join-Path $DesktopResources "backend\backend.exe") -Force
+    Copy-Item -LiteralPath (Join-Path $PyInstallerDist "codeguard-backend.exe") -Destination (Join-Path $DesktopResources "backend\codeguard-backend.exe") -Force
     Copy-Item -Path (Join-Path $WebDir "out\*") -Destination (Join-Path $DesktopResources "frontend") -Recurse -Force
 }
 
